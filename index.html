@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shyamala V – Teacher</title>
+<meta name="claude:search" content="A personal portfolio website for a school teacher with a Mathematics degree and a Diploma in Teacher Education. It shows her profile, teaching experience, qualifications, a 3D gallery of scanned certificates with a full-size viewer, skills and contact details. Styled like a classroom chalkboard with a rotating 3D maths cube.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-professional: a teacher's portfolio, warm and tidy
+   IDEA a classroom chalkboard: chalk lettering, a wooden frame, a desk of certificates
+   PICTURE a 3D rotating maths cube floating over the board, plus certificates that flip in 3D
+   COLOUR board green #1d3b30, chalk white #f4f1e8, chalk yellow #ffd35a, wood #a8683a
+   TYPE Lexend for reading + Patrick Hand for chalk notes
+   LAYOUT laptop: name left, cube right on the board; phone: name, cube, contact stacked */
+:root{color-scheme:dark;--bg:#16302a;--board:#1d3b30;--board2:#234637;--ink:#f4f1e8;--soft:#c9d6cc;--chalk:#ffd35a;--pink:#ff9db0;--wood:#a8683a;--wood2:#7a4626;--line:rgba(244,241,232,.16)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:24px}
+.chalk{font-family:"Patrick Hand",cursive;color:var(--chalk);font-size:22px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+a{color:var(--chalk)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:rgba(22,48,42,.92);backdrop-filter:blur(8px);border-bottom:3px solid var(--wood)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:12px max(5vw,16px)}
+nav b{font-family:"Patrick Hand",cursive;font-size:24px;color:var(--chalk);margin-right:auto}
+nav a{color:var(--soft);text-decoration:none;font-size:15px;padding:6px 2px}
+nav a:hover,nav a:focus-visible{color:var(--chalk)}
+</style>
+<nav><div class="wrap"><b>Shyamala V</b><a href="#about">About</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#certificates">Certificates</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
+
+<style>
+.hero{background:radial-gradient(120% 90% at 70% 30%,var(--board2),var(--board) 60%,#173126);border-bottom:14px solid var(--wood);box-shadow:inset 0 -4px 0 var(--wood2);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 2px,transparent 2px 9px);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:center;position:relative}
+.hero h1{font-size:clamp(46px,7vw,84px);margin:6px 0 14px}
+.hero p.lead{font-size:18px;color:var(--soft);max-width:34em;margin:0 0 22px}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.tags span{border:2px dashed var(--line);border-radius:10px;padding:6px 12px;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:500;text-decoration:none;transition:transform .2s}
+.btn.main{background:var(--chalk);color:#1d2a20}
+.btn.ghost{border:2px solid var(--ink);color:var(--ink)}
+.btn:hover{transform:translateY(-3px)}
+.btn:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.stage{height:420px;perspective:1100px;display:grid;place-items:center;position:relative}
+.cube{width:200px;height:200px;position:relative;transform-style:preserve-3d;animation:spin 18s linear infinite}
+.cube div{position:absolute;inset:0;display:grid;place-items:center;font-family:"Patrick Hand",cursive;font-size:88px;color:var(--ink);background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border:3px solid rgba(244,241,232,.7);border-radius:14px;backface-visibility:visible;text-shadow:0 0 12px rgba(255,255,255,.35)}
+.cube .f1{transform:translateZ(100px)}.cube .f2{transform:rotateY(180deg) translateZ(100px)}
+.cube .f3{transform:rotateY(90deg) translateZ(100px);color:var(--chalk)}.cube .f4{transform:rotateY(-90deg) translateZ(100px);color:var(--pink)}
+.cube .f5{transform:rotateX(90deg) translateZ(100px)}.cube .f6{transform:rotateX(-90deg) translateZ(100px);color:var(--chalk)}
+@keyframes spin{from{transform:rotateX(-18deg) rotateY(0)}to{transform:rotateX(-18deg) rotateY(360deg)}}
+.shadow{position:absolute;bottom:58px;width:220px;height:30px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.45),transparent 70%)}
+.note{position:absolute;font-family:"Patrick Hand",cursive;font-size:24px;color:var(--soft);opacity:.8}
+.n1{top:24px;left:6%;transform:rotate(-8deg)}.n2{top:40px;right:4%;transform:rotate(6deg);color:var(--chalk)}.n3{bottom:12px;left:10%;transform:rotate(4deg)}.n4{bottom:22px;right:8%;transform:rotate(-5deg);color:var(--pink)}
+@media(max-width:800px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{height:320px;order:-1}.cube{width:150px;height:150px}.cube div{font-size:66px}.cube .f1,.cube .f2,.cube .f3,.cube .f4,.cube .f5,.cube .f6{--d:75px}.cube .f1{transform:translateZ(75px)}.cube .f2{transform:rotateY(180deg) translateZ(75px)}.cube .f3{transform:rotateY(90deg) translateZ(75px)}.cube .f4{transform:rotateY(-90deg) translateZ(75px)}.cube .f5{transform:rotateX(90deg) translateZ(75px)}.cube .f6{transform:rotateX(-90deg) translateZ(75px)}.shadow{bottom:40px;width:170px}}
+</style>
+<header class="hero band">
+  <div class="wrap">
+    <div>
+      <span class="chalk">Welcome to my class!</span>
+      <h1>Shyamala V</h1>
+      <p class="lead">School teacher with 6 years of classroom experience, a B.Sc. in Mathematics and a Diploma in Teacher Education. I help children learn with confidence through clear explanations and activity-based teaching.</p>
+      <div class="tags"><span>B.Sc. Mathematics</span><span>D.T.Ed.</span><span>6 years teaching</span><span>Hindi Prathamic</span></div>
+      <div class="btns"><a class="btn main" href="#contact">Contact me</a><a class="btn ghost" href="#certificates">View certificates</a></div>
+    </div>
+    <div class="stage" id="stage" aria-hidden="true">
+      <span class="note n1">a² + b² = c²</span><span class="note n2">π ≈ 3.14</span><span class="note n3">1 + 2 + 3 = 6</span><span class="note n4">A B C अ</span>
+      <div class="cube" id="cube"><div class="f1">π</div><div class="f2">√</div><div class="f3">∑</div><div class="f4">Δ</div><div class="f5">÷</div><div class="f6">∞</div></div>
+      <div class="shadow"></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.about{background:var(--bg)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:start}
+.about p{font-size:17px;color:var(--soft);max-width:38em;margin:0 0 14px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.stat{background:var(--board);border:2px solid var(--line);border-radius:16px;padding:20px 14px;text-align:center;transform:perspective(600px) rotateX(8deg);transition:transform .3s}
+.stat:hover{transform:perspective(600px) rotateX(0) translateY(-4px)}
+.stat b{display:block;font-size:clamp(32px,4vw,44px);color:var(--chalk);font-family:"Patrick Hand",cursive;line-height:1}
+.stat span{font-size:14px;color:var(--soft)}
+@media(max-width:800px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="about band" id="about">
+  <div class="wrap">
+    <div>
+      <h2>About me</h2>
+      <p>I am a dedicated teacher with a strong foundation in Mathematics and formal training in teacher education. I enjoy making lessons simple, practical and interesting, so every child can follow and take part.</p>
+      <p>I am looking for a teaching position where I can use my subject knowledge and child-centred methods to help students learn with confidence and achieve good results.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>6</b><span>years teaching</span></div>
+      <div class="stat"><b>86%</b><span>in 10th Std</span></div>
+      <div class="stat"><b>7 / 9</b><span>D.T.Ed. subjects graded "O"</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.exp{background:var(--board);border-block:2px solid var(--line)}
+.job{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;background:var(--board2);border-radius:18px;padding:clamp(20px,3vw,34px);border-left:8px solid var(--chalk)}
+.job h3{font-size:24px;margin-bottom:6px}
+.job .where{color:var(--soft);font-size:15px}
+.job .yrs{display:inline-block;margin-top:12px;background:var(--chalk);color:#1d2a20;border-radius:8px;padding:4px 12px;font-weight:500;font-size:14px}
+.job ul{margin:0;padding-left:20px;columns:2;column-gap:32px}
+.job li{margin-bottom:8px;break-inside:avoid}
+@media(max-width:800px){.job{grid-template-columns:minmax(0,1fr)}.job ul{columns:1}}
+</style>
+<section class="exp band" id="experience">
+  <div class="wrap">
+    <h2>Teaching experience</h2>
+    <div class="job">
+      <div><h3>Teacher</h3><div class="where">Sri Kalai Magal Vidya Mandir Matriculation Higher Secondary School, Gummidipoondy</div><span class="yrs">6 years</span></div>
+      <ul>
+        <li>Planned and delivered lessons that follow the school syllabus and timetable</li>
+        <li>Taught Mathematics concepts with simple examples, activities and regular practice</li>
+        <li>Prepared, conducted and evaluated class tests, term examinations and assignments</li>
+        <li>Tracked each student's progress and gave extra support to slow learners</li>
+        <li>Kept attendance, marks and class records accurate and up to date</li>
+        <li>Met parents regularly to discuss their children's progress</li>
+        <li>Helped organise school events, competitions and co-curricular activities</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.timeline{position:relative;display:grid;gap:18px;padding-left:34px}
+.timeline::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;border-left:3px dashed var(--chalk)}
+.step{position:relative;background:var(--board);border:2px solid var(--line);border-radius:16px;padding:18px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;transition:transform .3s}
+.step:hover{transform:perspective(800px) rotateY(-4deg) translateX(4px)}
+.step::before{content:"";position:absolute;left:-32px;top:22px;width:18px;height:18px;border-radius:50%;background:var(--chalk);box-shadow:0 0 0 5px var(--bg)}
+.step h3{font-size:19px}
+.step .yr{font-family:"Patrick Hand",cursive;font-size:22px;color:var(--chalk);white-space:nowrap;text-align:right}
+.step p{margin:0;color:var(--soft);font-size:15px;grid-column:1/-1}
+</style>
+<section class="band" id="education">
+  <div class="wrap">
+    <h2>Education</h2>
+    <div class="timeline">
+      <div class="step"><h3>Hindi – Prathamic Examination</h3><span class="yr">Feb 2014</span><p>Dakshina Bharat Hindi Prachar Sabha, Madras · Chennai centre · Passed in First Class (79 marks)</p></div>
+      <div class="step"><h3>B.Sc. Mathematics</h3><span class="yr">May 2012</span><p>University of Madras, Institute of Distance Education · Course of study June 2008 – May 2011 · Degree awarded 2013</p></div>
+      <div class="step"><h3>Diploma in Teacher Education (D.T.Ed.)</h3><span class="yr">Aug 2008</span><p>Sri Saraswathi TTI, Ponneri · Department of Government Examinations, Tamil Nadu · Two-year teacher training course</p></div>
+      <div class="step"><h3>Higher Secondary (12th Standard)</h3><span class="yr">70%</span><p>Completed Higher Secondary education</p></div>
+      <div class="step"><h3>SSLC (10th Standard)</h3><span class="yr">86%</span><p>Completed Secondary School Leaving Certificate</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.certs{background:var(--board);border-block:14px solid var(--wood)}
+.certs .sub{color:var(--soft);margin:-12px 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.card{perspective:1000px;border:0;padding:0;background:none;cursor:zoom-in;font:inherit;color:inherit;text-align:left;display:flex;flex-direction:column;gap:12px}
+.card:focus-visible{outline:3px solid var(--chalk);outline-offset:6px;border-radius:12px}
+.frame{height:300px;display:grid;place-items:center;background:linear-gradient(160deg,#3a2414,#5a3720);border-radius:12px;padding:14px;box-shadow:0 16px 30px rgba(0,0,0,.4),inset 0 0 0 3px #b9844f;transform:rotateX(10deg) rotateY(-6deg);transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.card:hover .frame,.card:focus-visible .frame{transform:rotateX(0) rotateY(0) translateZ(30px) scale(1.03);box-shadow:0 26px 44px rgba(0,0,0,.5),inset 0 0 0 3px var(--chalk)}
+.frame img{display:block;width:auto;height:auto;max-width:100%;max-height:272px;object-fit:contain;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.45)}
+.card h3{font-size:17px}
+.card small{color:var(--soft);font-size:14px}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(8,18,14,.94);display:none;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:24px;padding:24px max(3vw,16px)}
+.lb.open{display:grid}
+.lb .pic{display:grid;place-items:center;min-height:0;perspective:1400px}
+.lb .pic img{max-width:100%;max-height:calc(100vh - 48px);object-fit:contain;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.6);animation:pop .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{transform:rotateY(-40deg) scale(.85);opacity:0}to{transform:none;opacity:1}}
+.lb .side{background:var(--board2);border:2px solid var(--line);border-radius:16px;padding:22px;overflow:auto;align-self:start;max-height:calc(100vh - 48px)}
+.lb .side h3{font-size:21px;color:var(--chalk);margin-bottom:12px}
+.lb dl{margin:0 0 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;font-size:15px}
+.lb dt{color:var(--soft)}
+.lb dd{margin:0}
+.grades{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.grades span{background:rgba(255,211,90,.15);border:1px solid var(--chalk);border-radius:6px;padding:2px 8px;font-size:13px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px}
+.ctl button{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--chalk);background:none;color:var(--chalk);font:500 15px Lexend,sans-serif;cursor:pointer}
+.ctl button.x{background:var(--chalk);color:#1d2a20}
+.ctl button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.count{color:var(--soft);font-size:14px;margin-top:12px}
+@media(max-width:800px){.lb{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;overflow:auto}.lb .pic img{max-height:62vh}.lb .side{max-height:none}}
+</style>
+<section class="certs band" id="certificates">
+  <div class="wrap">
+    <h2>Certificates</h2>
+    <p class="sub">Scanned copies of my original certificates. Tap or click any certificate to view it full size.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbt">
+  <div class="pic" id="lbpic"></div>
+  <div class="side">
+    <h3 id="lbt"></h3>
+    <div id="lbinfo"></div>
+    <div class="ctl"><button type="button" id="prev">← Previous</button><button type="button" id="next">Next →</button><button type="button" class="x" id="close">Close</button></div>
+    <div class="count" id="lbc"></div>
+  </div>
+</div>
+
+<style>
+.skills .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.sk{display:grid;gap:14px}
+.sk div{display:grid;gap:6px}
+.sk label{display:flex;justify-content:space-between;font-size:15px}
+.bar{height:12px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--chalk),var(--pink))}
+.langs{display:flex;flex-wrap:wrap;gap:14px}
+.lang{flex:1 1 120px;background:var(--board);border:2px solid var(--line);border-radius:16px;padding:18px;text-align:center;transition:transform .4s;transform-style:preserve-3d}
+.lang:hover{transform:perspective(600px) rotateY(14deg) rotateX(6deg)}
+.lang b{display:block;font-family:"Patrick Hand",cursive;font-size:42px;color:var(--chalk);line-height:1.1}
+@media(max-width:800px){.skills .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="skills band" id="skills">
+  <div class="wrap">
+    <div><h2>Key skills</h2><div class="sk" id="sk"></div></div>
+    <div><h2>Languages</h2>
+      <div class="langs"><div class="lang"><b>த</b>Tamil</div><div class="lang"><b>A</b>English</div><div class="lang"><b>अ</b>Hindi</div></div>
+      <p style="color:var(--soft);font-size:15px;margin-top:18px">Skill levels are a guide based on teaching experience and training.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--board2);border-top:14px solid var(--wood)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}
+.info{display:grid;gap:14px}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.row span{color:var(--soft)}
+.copy{margin-top:6px;min-height:44px;padding:0 18px;border-radius:10px;border:2px solid var(--chalk);background:none;color:var(--chalk);font:500 15px Lexend,sans-serif;cursor:pointer;justify-self:start}
+.copy:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+footer{text-align:center;padding:26px 16px;color:var(--soft);font-size:14px;background:#10241e}
+@media(max-width:800px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.row{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<section class="contact band" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Get in touch</h2>
+      <p style="color:var(--soft);font-size:17px;max-width:30em">I am open to teaching opportunities in schools in and around Chennai. Please call or visit using the details here.</p>
+      <p class="chalk">Thank you for visiting!</p>
+    </div>
+    <div class="info">
+      <div class="row"><span>Mobile</span><a href="tel:+919952215240">+91 99522 15240</a></div>
+      <div class="row"><span>Address</span><div>41/8, East Jones Road, Saidapet, Chennai – 600015</div></div>
+      <div class="row"><span>Date of birth</span><div>13 June 1989</div></div>
+      <div class="row"><span>Marital status</span><div>Married</div></div>
+      <div class="row"><span>Nationality</span><div>Indian</div></div>
+      <button class="copy" id="copy" type="button">Copy mobile number</button>
+    </div>
+  </div>
+</section>
+<footer>© 2026 Shyamala V · Teacher, Chennai</footer>
+
+<script>
+{
+const certs=[
+  {f:"dted-diploma",t:"Diploma in Teacher Education",o:"Govt. of Tamil Nadu · Aug 2008",rows:[["Exam","August 2008"],["Awarded by","State Board of School Examinations, Tamil Nadu"],["Course","Two years"]]},
+  {f:"dted-grades",t:"D.T.Ed. Grade Certificate",o:"Second-year examination · Aug 2008",rows:[["Institute","Sri Saraswathi TTI, Ponneri"],["Result","Outstanding (O) in 7 of 9 subjects"]],g:["Educational Technology O","Health Education O","Physical Education & Yoga O","Art Education & Work Experience E","Tamil Language Education E","English Language Education O","Mathematics Education O","Science Education O","Social Science Education O"]},
+  {f:"course-completion",t:"B.Sc. Course Completion Certificate",o:"University of Madras, IDE · May 2012",rows:[["Course","B.Sc. Mathematics"],["Period","June 2008 – May 2011"],["Issued","23 May 2012"]]},
+  {f:"provisional-bsc",t:"B.Sc. Provisional Certificate",o:"University of Madras · Mar 2013",rows:[["Degree","Bachelor of Science"],["Exam","May 2012"],["Main subject","Mathematics"],["Issued","1 March 2013"]]},
+  {f:"bsc-degree",t:"B.Sc. Mathematics Degree Certificate",o:"University of Madras · Aug 2013",rows:[["Degree","Bachelor of Science in Mathematics"],["Faculty","Science"],["Exam","May 2012"],["Dated","17 August 2013"]]},
+  {f:"hindi-prathamic",t:"Hindi Prathamic Certificate",o:"Dakshina Bharat Hindi Prachar Sabha · Feb 2014",rows:[["Exam","February 2014"],["Centre","Chennai"],["Result","First Class"]]},
+  {f:"hindi-markcard",t:"Hindi Prathamic Mark Card",o:"Dakshina Bharat Hindi Prachar Sabha · Feb 2014",rows:[["Marks","79 (pass mark 35)"],["Class","First"]]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const src=c=>`certs/${c.f}.jpg`;
+const grid=document.getElementById('grid');
+grid.innerHTML=certs.map((c,i)=>`<button class="card" type="button" data-i="${i}" aria-label="View ${esc(c.t)} full size"><div class="frame"><img src="${src(c)}" alt="Scan of ${esc(c.t)}" loading="lazy"></div><div><h3>${esc(c.t)}</h3><small>${esc(c.o)}</small></div></button>`).join('');
+const lb=document.getElementById('lb'),pic=document.getElementById('lbpic');let cur=0,last=null;
+const show=i=>{cur=(i+certs.length)%certs.length;const c=certs[cur];
+  pic.innerHTML=`<img src="${src(c)}" alt="Scan of ${esc(c.t)}">`;
+  document.getElementById('lbt').textContent=c.t;
+  document.getElementById('lbinfo').innerHTML=`<dl>${c.rows.map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>${c.g?`<div class="grades">${c.g.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}`;
+  document.getElementById('lbc').textContent=`Certificate ${cur+1} of ${certs.length}`};
+const open=i=>{last=document.activeElement;show(i);lb.classList.add('open');document.body.style.overflow='hidden';document.getElementById('close').focus()};
+const shut=()=>{lb.classList.remove('open');document.body.style.overflow='';last&&last.focus()};
+grid.addEventListener('click',e=>{const b=e.target.closest('.card');if(b)open(+b.dataset.i)});
+document.getElementById('prev').addEventListener('click',()=>show(cur-1));
+document.getElementById('next').addEventListener('click',()=>show(cur+1));
+document.getElementById('close').addEventListener('click',shut);
+lb.addEventListener('click',e=>{if(e.target===lb||e.target===pic)shut()});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')shut();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+
+const skills=[["Classroom management",90],["Teaching Mathematics",90],["Lesson planning",85],["Activity-based teaching",85],["Student assessment",80],["Parent communication",80]];
+document.getElementById('sk').innerHTML=skills.map(s=>`<div><label><span>${esc(s[0])}</span><span>${s[1]}%</span></label><div class="bar"><i style="width:${s[1]}%"></i></div></div>`).join('');
+
+const stage=document.getElementById('stage'),cube=document.getElementById('cube');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!still&&stage){
+  stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;cube.style.animation='none';cube.style.transform=`rotateX(${-18-y*50}deg) rotateY(${x*120}deg)`});
+  stage.addEventListener('pointerleave',()=>{cube.style.transform='';cube.style.animation=''});
+}
+
+const copy=document.getElementById('copy');
+copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('+91 9952215240');copy.textContent='Copied!'}catch(err){copy.textContent='+91 99522 15240'}setTimeout(()=>copy.textContent='Copy mobile number',2500)});
+}
+</script>
+</body>
+</html>
